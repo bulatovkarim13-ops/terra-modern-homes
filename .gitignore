@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.ssg/
+.sites-runtime/
+.env*
+*.local

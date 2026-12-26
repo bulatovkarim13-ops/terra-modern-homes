@@ -1,0 +1,29 @@
+{
+  "name": "terra-modern-homes",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/prerender.tsx --outDir .ssg && node .ssg/prerender.js",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types scripts/check.mjs"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "@fontsource-variable/manrope": "^5.2.6",
+    "gsap": "^3.13.0",
+    "lucide-react": "^0.545.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.8",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.7"
+  }
+}
