@@ -1,0 +1,13 @@
+:root {
+  --paper: #f8f7f3;
+  --ink: #21251f;
+  --moss: #414f3c;
+  --soft: #edede5;
+  --fern: #303b30;
+  --muted: #65695f;
+  --sand: #e6d7bb;
+  --rule: #d8d9cf;
+  --accent: #856642;
+  --gutter: clamp(22px, 5.55vw, 118px);
+  --max: 1680px;
+}

@@ -1,0 +1,240 @@
+.model-title,
+.model-notes,
+.scene-top,
+.scene-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.model-title {
+  padding: 38px 0 32px;
+  flex-wrap: wrap;
+}
+.model-title h1 {
+  font-size: clamp(2.1rem, 3.6vw, 4.4rem);
+}
+.model-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 32%);
+  gap: 16px 3.7%;
+  align-items: start;
+}
+.scene {
+  position: relative;
+  height: clamp(490px, 68svh, 870px);
+  background: radial-gradient(ellipse at 54% 36%, #f2f2e9, #c9d0c6);
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene.evening {
+  background: radial-gradient(ellipse at 45% 49%, #606879, #222937);
+}
+.canvas-view,
+.loading-model,
+.canvas-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas-view {
+  touch-action: none;
+  cursor: grab;
+}
+.canvas-view:active {
+  cursor: grabbing;
+}
+.canvas-view:focus-visible {
+  outline-offset: -4px;
+}
+.loading-model {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--muted);
+}
+.evening .loading-model {
+  color: white;
+}
+.scene-top,
+.scene-bottom {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  pointer-events: none;
+}
+.scene-top {
+  top: 18px;
+}
+.scene-bottom {
+  bottom: 18px;
+}
+.scene-top > *,
+.scene-bottom > * {
+  border-radius: 40px;
+  background: var(--paper);
+  display: flex;
+  pointer-events: auto;
+  padding: 3px;
+  box-shadow: 0 3px 16px #202f1821;
+}
+.scene .icon {
+  height: 39px;
+  width: 39px;
+}
+.scene .icon svg {
+  width: 19px;
+  height: 19px;
+}
+.scene .icon[aria-pressed='true'] {
+  background: var(--fern);
+  color: var(--paper);
+}
+.controls {
+  grid-row: span 2;
+  align-self: start;
+}
+.controls h3,
+.switchrow {
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.controls h3 > span,
+.switchrow small {
+  margin-left: 8px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.controls .tabs,
+.swatches {
+  margin: 14px auto 25px;
+  gap: 6px;
+}
+.controls .tabs > * {
+  padding: 11px 15px;
+  font-size: 0.875rem;
+}
+.swatches {
+  display: flex;
+  gap: 15px;
+}
+.swatches button {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #0001;
+}
+.swatches button[aria-pressed='true'] {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+.controls .switchrow {
+  width: 100%;
+  border-block: 1px solid var(--rule);
+  padding: 16px 0;
+  margin-bottom: 22px;
+}
+.switchrow i {
+  display: block;
+  background: #a3aa9d;
+  width: 43px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 24px;
+  flex-shrink: 0;
+}
+.switchrow[aria-checked='true'] i {
+  background: var(--moss);
+}
+.switchrow i:after {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 0.2s;
+}
+.switchrow[aria-checked='true'] i:after {
+  transform: translateX(19px);
+}
+.estimate {
+  border-top: 1px solid var(--rule);
+  padding-top: 19px;
+  display: grid;
+  gap: 3px;
+}
+.estimate span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.estimate strong {
+  font-weight: 580;
+  font-size: clamp(1.95rem, 2.55vw, 3.8rem);
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+.estimate .btn {
+  margin-top: 15px;
+}
+.model-notes {
+  flex-wrap: wrap;
+}
+.model-notes .switchrow {
+  font-size: 0.875rem;
+}
+.model-note {
+  max-width: 720px;
+  margin-top: 28px;
+}
+@media (max-width: 950px) {
+  .model-layout {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    height: clamp(315px, 53svh, 560px);
+  }
+  .model-notes {
+    grid-area: 2/1;
+  }
+  .controls {
+    grid-row: 3;
+    margin-top: 13px;
+  }
+}
+@media (max-width: 600px) {
+  .scene-top,
+  .scene-bottom {
+    left: 10px;
+    right: 10px;
+  }
+  .scene-top {
+    top: 10px;
+  }
+  .scene-bottom {
+    bottom: 10px;
+  }
+  .scene {
+    height: clamp(275px, 41svh, 430px);
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .model-notes p {
+    display: none;
+  }
+  .model-title {
+    padding: 24px 0;
+  }
+  .model-title h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+  .controls .tabs > * {
+    padding: 11px 14px;
+  }
+}
